@@ -19,11 +19,11 @@ const CategoryPage = () => {
       setIsLoading(true);
       try {
         if (slug !== 'todas') {
-          const cat = await pb.collection('categories').getFirstListItem(`slug="${slug}"`, { $autoCancel: false });
+          const cat = await pb.collection('categories').getFirstListItem(pb.filter('slug = {:slug}', { slug }), { $autoCancel: false });
           setCategory(cat);
           
           const posts = await pb.collection('posts').getList(1, 30, {
-            filter: `category="${cat.id}"`,
+            filter: pb.filter('category = {:cat}', { cat: cat.id }),
             sort: '-created',
             expand: 'author',
             $autoCancel: false

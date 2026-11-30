@@ -41,8 +41,8 @@ const ThreadForm = ({ onSuccess, onCancel }) => {
         title,
         content,
         category,
-        author: pb.authStore.model.id,
-        replies_count: 0
+        author: pb.authStore.model.id
+        // replies_count é controlado pelo hook update_thread_stats.pb.js
       }, { $autoCancel: false });
       
       toast.success('Tópico criado com sucesso!');

@@ -100,6 +100,15 @@ coverage/
 .nyc_output/
 
 # ──────────────────────────────────────────────
+# Arquivos pessoais / de trabalho que NÃO pertencem ao repositório público
+# ──────────────────────────────────────────────
+*.xlsx
+.~lock.*
+*.gs
+RELATORIO_AUDITORIA_*.md
+*recovery-codes*
+
+# ──────────────────────────────────────────────
 # Build artifacts / tarballs (não commitar)
 # ──────────────────────────────────────────────
 *.tar.gz

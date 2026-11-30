@@ -62,7 +62,7 @@ const BlogEditorPage = () => {
       formData.append('content', content);
       formData.append('excerpt', excerpt.trim().substring(0, 280));
       formData.append('author', session.id);
-      formData.append('views', 0);
+      // "views" é controlado pelo servidor (rota /api/blog/:id/view)
       if (image) formData.append('featured_image', image);
 
       const record = await pb.collection('blog_posts').create(formData, { $autoCancel: false });

@@ -19,7 +19,7 @@ const HotmartCTAWidget = () => {
             Guia Completo: Imigre para a Espanha
           </h3>
           <p className="text-sm text-muted-foreground mb-4">
-            Passo a passo prático do visto FP. Permissão de trabalho automática e cidadania em 2 anos.
+            Passo a passo prático do visto FP. Permissão de trabalho automática e caminho para a cidadania espanhola.
           </p>
         </div>
 

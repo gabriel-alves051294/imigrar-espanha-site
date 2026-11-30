@@ -16,7 +16,9 @@ const StickyCTA = () => {
     const handleScroll = () => {
       if (isDismissed) return;
       // Show after scrolling past hero section (approx 600px)
-      if (window.scrollY > 600) {
+      // Esconde perto do fim da página para não cobrir a oferta/rodapé
+      const nearBottom = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 900;
+      if (window.scrollY > 600 && !nearBottom) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
@@ -37,7 +39,7 @@ const StickyCTA = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-          className="hidden md:block fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-md z-50"
+          className="hidden md:block fixed bottom-6 right-6 w-full max-w-xs z-50"
         >
           <div className="bg-card border border-border shadow-2xl rounded-2xl p-4 relative flex flex-col items-center text-center">
             <button

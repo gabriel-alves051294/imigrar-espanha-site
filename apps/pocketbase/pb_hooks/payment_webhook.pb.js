@@ -24,15 +24,25 @@
 //   400 payload malformado
 //   404 user/profile nao encontrado pelo email
 
+//
+// Compatível também com o Webhook 2.0 nativo da Hotmart:
+//   header  X-HOTMART-HOTTOK: <hottok da sua conta>  (setar o mesmo valor em PAYMENT_WEBHOOK_SECRET)
+//   body    { "event": "PURCHASE_APPROVED" | "PURCHASE_COMPLETE" | "PURCHASE_REFUNDED" |
+//             "PURCHASE_CHARGEBACK" | "PURCHASE_PROTEST", "data": { "buyer": { "email": "..." } } }
+
 routerAdd("POST", "/api/webhooks/payment", (e) => {
-    // ─── Auth ────────────────────────────────────────────────
+    // ─── Auth (comparação em tempo constante) ────────────────
     const expected = ($os.getenv("PAYMENT_WEBHOOK_SECRET") || "").trim();
-    const received = (e.request.header.get("X-Webhook-Secret") || "").trim();
+    const received = (e.request.header.get("X-Webhook-Secret") || e.request.header.get("X-HOTMART-HOTTOK") || "").trim();
     if (!expected) {
-        return e.json(500, { error: "PAYMENT_WEBHOOK_SECRET nao configurada no servidor" });
+        return e.json(500, { error: "webhook nao configurado" });
     }
-    if (received !== expected) {
-        return e.json(401, { error: "secret invalido" });
+    let diff = expected.length ^ received.length;
+    for (let i = 0; i < expected.length; i++) {
+        diff |= expected.charCodeAt(i) ^ (received.charCodeAt(i) || 0);
+    }
+    if (diff !== 0) {
+        return e.json(401, { error: "nao autorizado" });
     }
 
     // ─── Parse body ──────────────────────────────────────────
@@ -40,25 +50,34 @@ routerAdd("POST", "/api/webhooks/payment", (e) => {
     try {
         body = $apis.requestInfo(e).body || {};
     } catch (err) {
-        return e.json(400, { error: "body invalido: " + String(err) });
+        return e.json(400, { error: "body invalido" });
     }
-    const email = (body.email || "").trim().toLowerCase();
-    const event = (body.event || "").trim().toLowerCase();
-    if (!email || !event) {
+    const data = body.data || {};
+    const email = String(body.email || (data.buyer && data.buyer.email) || "").trim().toLowerCase();
+    const rawEvent = String(body.event || "").trim().toLowerCase();
+    const MAP = {
+        approved: "approved", purchase_approved: "approved", purchase_complete: "approved",
+        refunded: "refunded", purchase_refunded: "refunded",
+        chargeback: "chargeback", purchase_chargeback: "chargeback", purchase_protest: "chargeback",
+    };
+    const event = MAP[rawEvent];
+    if (!email || !rawEvent) {
         return e.json(400, { error: "email e event sao obrigatorios" });
     }
-
-    const VALID = ["approved", "refunded", "chargeback"];
-    if (VALID.indexOf(event) === -1) {
-        return e.json(400, { error: "event invalido (esperado: approved|refunded|chargeback)" });
+    if (!event) {
+        // Evento que não nos interessa (ex.: PURCHASE_BILLET_PRINTED) — 200 para a Hotmart não reenviar.
+        return e.json(200, { ok: true, ignored: rawEvent });
     }
 
     // ─── Localiza user pelo email ────────────────────────────
+    // Comprador que ainda não criou conta na comunidade: responde 200 (sem
+    // revelar se o e-mail existe) para a plataforma não ficar reenviando.
     let user;
     try {
         user = $app.findFirstRecordByFilter("users", "email = {:e}", { e: email });
     } catch (err) {
-        return e.json(404, { error: "user nao encontrado para email: " + email });
+        console.log("[payment_webhook] sem conta para o comprador, event=" + event);
+        return e.json(200, { ok: true, matched: false });
     }
 
     // ─── Localiza profile (mesmo id do user) ─────────────────
@@ -66,7 +85,7 @@ routerAdd("POST", "/api/webhooks/payment", (e) => {
     try {
         profile = $app.findRecordById("profiles", user.id);
     } catch (err) {
-        return e.json(404, { error: "profile nao encontrado para user: " + user.id });
+        return e.json(200, { ok: true, matched: false });
     }
 
     // ─── Aplica flag ─────────────────────────────────────────
@@ -76,16 +95,10 @@ routerAdd("POST", "/api/webhooks/payment", (e) => {
     try {
         $app.save(profile);
     } catch (err) {
-        return e.json(500, { error: "falha ao salvar profile: " + String(err) });
+        return e.json(500, { error: "falha ao salvar" });
     }
 
-    console.log("[payment_webhook] " + email + " event=" + event + " has_purchased=" + newValue);
+    console.log("[payment_webhook] profile=" + profile.id + " event=" + event + " has_purchased=" + newValue);
 
-    return e.json(200, {
-        ok: true,
-        profileId: profile.id,
-        email: email,
-        event: event,
-        has_purchased: newValue
-    });
+    return e.json(200, { ok: true, matched: true, event: event });
 });

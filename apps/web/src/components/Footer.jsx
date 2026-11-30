@@ -78,15 +78,21 @@ const Footer = () => {
               </li>
               <li className="flex items-start space-x-3">
                 <MapPin className="h-4 w-4 mt-0.5 text-primary-foreground/60 flex-shrink-0" />
-                <span className="text-sm text-primary-foreground/80">Espanha & Brasil</span>
+                <span className="text-sm text-primary-foreground/80">Belo Horizonte, MG · Brasil</span>
               </li>
             </ul>
           </div>
         </div>
 
+        <p className="text-xs text-primary-foreground/50 leading-relaxed mb-6 max-w-3xl">
+          Produto digital de autoria de Gabriel Alves, vendido e entregue pela Hotmart, que processa o pagamento e garante o reembolso dentro do prazo de garantia.
+          Conteúdo de caráter informativo e educacional: não constitui assessoria jurídica individual nem garante a concessão de visto, que é decisão exclusiva das autoridades espanholas.
+          Não temos vínculo com o Governo da Espanha ou com seus consulados.
+        </p>
+
         <div className="border-t border-primary-foreground/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-primary-foreground/60 text-center md:text-left">
-            © 2026 Do Brasil para a Espanha. Todos os direitos reservados.
+            © {new Date().getFullYear()} Do Brasil para a Espanha. Todos os direitos reservados.
           </p>
           <div className="flex items-center gap-2 text-sm text-primary-foreground/60">
             <span>Pagamento Seguro via</span>

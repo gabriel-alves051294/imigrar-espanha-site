@@ -27,7 +27,7 @@ const BlogEditPage = () => {
   useEffect(() => {
     const fetchPost = async () => {
       try {
-        const record = await pb.collection('blog_posts').getFirstListItem(`slug="${slug}"`, {
+        const record = await pb.collection('blog_posts').getFirstListItem(pb.filter('slug = {:slug}', { slug }), {
           expand: 'author',
           $autoCancel: false,
         });

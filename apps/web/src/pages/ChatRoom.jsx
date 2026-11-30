@@ -30,7 +30,7 @@ const ChatRoom = () => {
         // Filtro server-side: traz apenas msgs das ultimas 6h pra economizar payload
         const sinceIso = new Date(Date.now() - TTL_MS).toISOString().replace('T', ' ');
         const records = await pb.collection('chat_messages').getList(1, 50, {
-          filter: `room="${roomName}" && created >= "${sinceIso}"`,
+          filter: pb.filter('room = {:room} && created >= {:since}', { room: roomName, since: sinceIso }),
           sort: '-created',
           expand: 'author',
           $autoCancel: false

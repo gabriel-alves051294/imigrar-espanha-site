@@ -11,6 +11,7 @@ import HotmartCTAWidget from '@/components/HotmartCTAWidget.jsx';
 import AdSlot from '@/components/AdSlot.jsx';
 import RankedAvatar from '@/components/RankedAvatar.jsx';
 import RankBadge from '@/components/RankBadge.jsx';
+import { sanitizeHtml } from '@/lib/sanitizeHtml.js';
 
 const BlogPostPage = () => {
   const { slug } = useParams();
@@ -21,14 +22,14 @@ const BlogPostPage = () => {
   useEffect(() => {
     const fetchPost = async () => {
       try {
-        const record = await pb.collection('blog_posts').getFirstListItem(`slug="${slug}"`, {
+        const record = await pb.collection('blog_posts').getFirstListItem(pb.filter('slug = {:slug}', { slug }), {
           expand: 'author',
           $autoCancel: false
         });
         setPost(record);
-        
-        // Increment views safely (ignoring errors)
-        pb.collection('blog_posts').update(record.id, { views: (record.views || 0) + 1 }, { $autoCancel: false }).catch(() => {});
+
+        // Contador de views server-side (o visitante não tem permissão de update)
+        pb.send(`/api/blog/${record.id}/view`, { method: 'POST', $autoCancel: false }).catch(() => {});
       } catch (err) {
         console.error(err);
       } finally {
@@ -58,8 +59,8 @@ const BlogPostPage = () => {
     );
   }
 
-  // Handle simple HTML content safely and inject AdSlot
-  const paragraphs = post.content.split('</p>');
+  // Sanitiza o HTML (allowlist) antes de renderizar e injeta o AdSlot no meio
+  const paragraphs = sanitizeHtml(post.content).split('</p>');
   const firstHalf = paragraphs.slice(0, 2).join('</p>') + (paragraphs.length > 2 ? '</p>' : '');
   const secondHalf = paragraphs.slice(2).join('</p>');
 

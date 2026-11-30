@@ -23,6 +23,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 import TestimonialsSection from '@/components/TestimonialsSection.jsx';
+import AuthorSection from '@/components/AuthorSection.jsx';
 import GuaranteeSection from '@/components/GuaranteeSection.jsx';
 import AdSlot from '@/components/AdSlot.jsx';
 // StickyCTA e MobileStickyBar agora são renderizados globalmente em App.jsx
@@ -48,7 +49,7 @@ const HomePage = () => {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Guia Premium — Do Brasil para a Espanha",
-    "description": "Guia prático de 46 páginas para imigração legal do Brasil para a Espanha via FP de Grado Superior. Permissão automática para trabalhar e caminho para cidadania europeia em 2 anos.",
+    "description": "Guia prático de 46 páginas para imigração legal do Brasil para a Espanha via FP de Grado Superior. Permissão automática para trabalhar e caminho para pedir a cidadania espanhola após 2 anos de residência legal.",
     "brand": { "@type": "Brand", "name": "Do Brasil para a Espanha" },
     "image": "https://imigrarparaespanha.com.br/guia-capa.png",
     "offers": {
@@ -72,7 +73,7 @@ const HomePage = () => {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Você é advogado de imigração?", "acceptedAnswer": { "@type": "Answer", "text": "Não somos advogados de imigração. O guia é um manual prático baseado nas leis oficiais do governo espanhol, estruturado de forma didática a partir de dezenas de casos validados." } },
+      { "@type": "Question", "name": "Você é advogado de imigração?", "acceptedAnswer": { "@type": "Answer", "text": "Não somos advogados de imigração. O guia é um manual prático baseado nas leis oficiais do governo espanhol, estruturado de forma didática a partir do texto oficial do Real Decreto 1155/2024 e das exigências publicadas pelos consulados da Espanha no Brasil." } },
       { "@type": "Question", "name": "Funciona para quem tem mais de 40 anos?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. A Espanha não impõe limite de idade para Formação Profissional. Para quem tem filhos, o processo exige passo extra na comprovação financeira (detalhado no guia)." } },
       { "@type": "Question", "name": "E se as leis mudarem no meio do processo?", "acceptedAnswer": { "@type": "Answer", "text": "Você recebe 1 ano de atualizações gratuitas. Quando o BOE publica mudanças, enviamos a versão atualizada do guia para o seu e-mail." } },
       { "@type": "Question", "name": "Funciona para quem não fala espanhol fluente?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. O consulado não exige certificado de idioma para o visto de FP. O guia inclui modelos prontos em espanhol para contato com escolas." } },
@@ -87,7 +88,7 @@ const HomePage = () => {
         <title>Do Brasil para a Espanha - Guia Completo de Imigração Legal 2026</title>
         <meta
           name="description"
-          content="Guia completo para imigração legal do Brasil para a Espanha via FP de Grado Superior. Permissão automática de trabalho 30h/semana e cidadania europeia em 2 anos."
+          content="Guia completo para imigração legal do Brasil para a Espanha via FP de Grado Superior. Permissão automática de trabalho 30h/semana e caminho para a cidadania espanhola."
         />
         <link rel="canonical" href="https://imigrarparaespanha.com.br" />
         <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
@@ -130,7 +131,7 @@ const HomePage = () => {
               <p className="text-xl text-white/90 mb-8 leading-relaxed max-w-xl">
                 O guia que substitui R$10 mil de assessoria pelo passo a passo do visto de estudante FP
                 <span className="text-white/70"> (Formação Profissional)</span>{' '}— com permissão automática para trabalhar
-                e caminho para cidadania europeia em 2 anos. Atualizado para 2026.
+                e o caminho para pedir a cidadania espanhola com 2 anos de residência legal<a href="#nota-cidadania" className="text-white/70 no-underline">*</a>. Atualizado para 2026.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-4">
@@ -152,6 +153,9 @@ const HomePage = () => {
               </div>
               <p className="text-sm text-white/60 flex flex-col gap-1 mt-3">
                 <span>Pagamento em segundos via Pix ou cartão (até 9x) processado pela Hotmart · 30 dias de garantia · Acesso imediato.</span>
+                <span id="nota-cidadania" className="text-xs text-white/50 max-w-xl">
+                  * Brasileiros podem solicitar a nacionalidade espanhola após 2 anos de residência legal e contínua (Código Civil espanhol, art. 22), com aprovação nos exames DELE A2 e CCSE. O prazo de análise do pedido é à parte, e a contagem do período como estudante depende do tipo de autorização — a seção "Estratégia de Cidadania" do guia detalha isso.
+                </span>
               </p>
             </motion.div>
 
@@ -205,7 +209,7 @@ const HomePage = () => {
                     "Você tem entre 18 e 60 anos e está disposto a estudar FP",
                     "Você quer trabalhar legalmente na Espanha desde o primeiro dia",
                     "Você prefere economizar R$8-15 mil de assessoria e fazer com método próprio",
-                    "Você quer cidadania europeia em 2 anos de residência legal"
+                    "Você quer pedir a cidadania espanhola após 2 anos de residência legal"
                   ].map((text, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-500 flex-shrink-0 mt-0.5" />
@@ -403,9 +407,9 @@ const HomePage = () => {
                       <CardContent className="pt-6 flex-1 space-y-4 relative z-10">
                         <p className="flex justify-between text-sm"><span className="text-muted-foreground">Custo:</span> <strong className="text-secondary font-bold text-lg">R$ 67</strong></p>
                         <p className="flex justify-between text-sm"><span className="text-muted-foreground">Tempo:</span> <strong>2-4 semanas para preparar tudo</strong></p>
-                        <p className="flex justify-between text-sm"><span className="text-muted-foreground">Risco:</span> <strong className="text-green-600">Método validado</strong></p>
+                        <p className="flex justify-between text-sm"><span className="text-muted-foreground">Risco:</span> <strong className="text-green-600">Sob seu controle</strong></p>
                         <div className="pt-4 border-t border-border/60">
-                          <p className="text-sm font-medium">Você no controle total. Passo a passo prático com checklists oficiais, modelos de cartas aprovados e economia real.</p>
+                          <p className="text-sm font-medium">Você no controle total. Passo a passo prático com checklists oficiais, modelos de cartas prontos e economia real.</p>
                         </div>
                       </CardContent>
                     </Card>
@@ -464,9 +468,9 @@ const HomePage = () => {
                   <div className="space-y-4 flex-1">
                     <p className="flex justify-between text-base"><span className="text-muted-foreground font-medium">Custo:</span> <strong className="text-secondary font-extrabold text-xl">R$ 67</strong></p>
                     <p className="flex justify-between text-sm"><span className="text-muted-foreground">Tempo:</span> <strong>2-4 semanas</strong></p>
-                    <p className="flex justify-between text-sm"><span className="text-muted-foreground">Risco:</span> <strong className="text-green-600">Método validado</strong></p>
+                    <p className="flex justify-between text-sm"><span className="text-muted-foreground">Risco:</span> <strong className="text-green-600">Sob seu controle</strong></p>
                     <div className="pt-4 mt-auto border-t border-border/60">
-                      <p className="text-sm font-medium">Você no controle total. Passo a passo prático com checklists oficiais, modelos de cartas aprovados e economia real.</p>
+                      <p className="text-sm font-medium">Você no controle total. Passo a passo prático com checklists oficiais, modelos de cartas prontos e economia real.</p>
                     </div>
                   </div>
                 </CardContent>
@@ -525,12 +529,12 @@ const HomePage = () => {
                     <div className="p-3 bg-primary/10 rounded-xl">
                       <Mail className="h-6 w-6 text-primary" />
                     </div>
-                    <CardTitle className="text-xl">Templates Aprovados</CardTitle>
+                    <CardTitle className="text-xl">Templates Prontos</CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground leading-relaxed">
-                    Modelos prontos de Carta de Motivação e Carta de Patrocínio Financeiro em espanhol, construídos a partir dos requisitos formais publicados pelo consulado. Basta preencher com seus dados — estrutura aprovada na primeira tentativa quando a documentação financeira é compatível.
+                    Modelos prontos de Carta de Motivação e Carta de Patrocínio Financeiro em espanhol, construídos a partir dos requisitos formais publicados pelo consulado. Basta preencher com seus dados — a estrutura cobre cada item exigido, para o seu pedido não voltar por erro de formato.
                   </p>
                 </CardContent>
               </Card>
@@ -562,7 +566,7 @@ const HomePage = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground leading-relaxed">
-                    O mapa exato de como converter seu tempo de estudo em residência legal e, após 2 anos, dar entrada no seu passaporte espanhol. Entenda as regras e prazos para não perder esse direito.
+                    O mapa exato de como converter seu tempo de estudo em residência legal e, após 2 anos, dar entrada no pedido de nacionalidade espanhola. Entenda as regras e prazos para não perder esse direito.
                   </p>
                 </CardContent>
               </Card>
@@ -594,6 +598,7 @@ const HomePage = () => {
         </div>
       </section>
 
+      <AuthorSection />
       <TestimonialsSection />
       <GuaranteeSection />
 
@@ -677,10 +682,15 @@ const HomePage = () => {
                       Acesso Imediato
                     </div>
                     
-                    <div className="flex items-baseline gap-2 mb-2">
-                      <span className="text-3xl text-muted-foreground line-through font-medium">R$ 197</span>
+                    {/* Sem preço "De/Por" fictício: o guia sempre custou R$ 67 (CDC art. 37).
+                        A âncora honesta é o custo real da alternativa (assessoria). */}
+                    <div className="flex items-baseline gap-3 mb-2 flex-wrap">
                       <span className="text-5xl md:text-6xl font-bold text-foreground">R$ 67</span>
+                      <span className="text-base font-medium text-muted-foreground">pagamento único</span>
                     </div>
+                    <p className="inline-block text-sm font-semibold text-green-700 bg-green-600/10 rounded-md px-2 py-1 mb-3">
+                      Menos de 1% do que custa uma assessoria (R$ 8 a 15 mil)
+                    </p>
                     <p className="text-muted-foreground font-medium">R$ 67 à vista (Pix ou cartão) • PDF de 46 páginas • Acesso imediato</p>
                     <p className="text-sm text-muted-foreground/80 mt-1">Parcelamento em até 9x disponível no checkout (com acréscimo Hotmart)</p>
                   </div>
@@ -747,7 +757,7 @@ const HomePage = () => {
                   1. Você é advogado de imigração? Como posso confiar neste guia?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground text-base leading-relaxed">
-                  Não somos advogados de imigração. Este guia não é um aconselhamento jurídico individual. Ele é um manual prático baseado no que as leis oficiais do governo espanhol exigem publicamente, estruturado de forma didática a partir de dezenas de casos práticos validados. O objetivo é te dar autonomia na documentação.
+                  Não somos advogados de imigração. Este guia não é um aconselhamento jurídico individual. Ele é um manual prático baseado no que as leis oficiais do governo espanhol exigem publicamente, estruturado de forma didática a partir do texto oficial do Real Decreto 1155/2024 e das exigências publicadas pelos consulados da Espanha no Brasil. O objetivo é te dar autonomia na documentação.
                 </AccordionContent>
               </AccordionItem>
 

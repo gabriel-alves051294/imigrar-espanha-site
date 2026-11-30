@@ -32,7 +32,7 @@ const scenarios = [{
   text: "Os 90 dias estão acabando e a opção parece ser voltar. O passo a passo da Rota Mercurio mostra como obter o Certificado Digital e submeter o pedido dentro da janela crítica de 30 dias — direto da Espanha, sem retornar ao Brasil."
 }, {
   id: 4,
-  title: "Pensa em cidadania europeia em 2 anos",
+  title: "Pensa em pedir a cidadania espanhola",
   location: "Cenário: planejamento de longo prazo",
   palette: 'from-amber-500 to-[hsl(var(--spain-yellow))]',
   Icon: GraduationCap,

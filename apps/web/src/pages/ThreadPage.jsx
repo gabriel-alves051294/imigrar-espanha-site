@@ -30,7 +30,7 @@ const ThreadPage = () => {
         setThread(post);
 
         const threadReplies = await pb.collection('replies').getFullList({
-          filter: `post="${id}"`,
+          filter: pb.filter('post = {:id}', { id }),
           sort: 'created',
           expand: 'author',
           $autoCancel: false
